@@ -42,7 +42,7 @@ const COR = {
   'Vermelho Pimenta': '#A8232B', 'Vermelho': '#C8202E', 'Preto': '#1D1F24', 'Lilás': '#B9A6D6',
   'Azul claro': '#A9CBEA', 'Azul Marinho': '#1F2A4D', 'Azul Ciano': '#3FB6D3', 'Marrom Melaço': '#5A3328',
   'Capuccino': '#A88068', 'Coral': '#F07467', 'Marfim': '#F1EAD3', 'Rosa Candy': '#F4B6C8',
-  'Verde Militar': '#5B6B4A', 'Cinza Chumbo': '#4A4D52', 'Amarelo manteiga': '#F3E7A6',
+  'Verde Militar': '#5B6B4A', 'Cinza Chumbo': '#4A4D52', 'Amarelo manteiga': '#F3E7A6', 'Amarelo': '#F2C94C',
 };
 /** Monta cores e estoque a partir da lista { 'Cor|Tam': qtd } */
 function regata(base, nFotos, qtd) {
@@ -71,17 +71,17 @@ const VESTIDOS = [
   {
     ...VS, id: 'vestido-alca', name: 'Vestido de Alça',
     description: 'Vestido longo de alças largas, corpo ajustado e saia ampla com recorte em V na cintura. Tamanho único.',
-    ...vestido(['vestido-alca-1'], { 'Preto': 1, 'Vermelho': 1, 'Marrom': 1, 'Azul marinho': 1, 'Off': 1 }),
+    ...vestido(['vestido-alca-1'], { 'Preto': 1 }),
   },
   {
     ...VS, id: 'vestido-gola', name: 'Vestido de Gola',
     description: 'Vestido longo de gola alta com cava americana, corpo ajustado e saia franzida. Tamanho único.',
-    ...vestido(['vestido-gola-1'], { 'Rosa bebê': 2, 'Marrom': 2, 'Vermelho': 2, 'Off': 1, 'Chocolate': 2, 'Preto': 2 }),
+    ...vestido(['vestido-gola-1'], { 'Chocolate': 2, 'Marrom': 2, 'Vermelho': 2, 'Preto': 1 }),
   },
   {
     ...VS, id: 'vestido-decote-costas', name: 'Vestido Decote nas Costas',
     description: 'Vestido longo de gola alta com abertura vazada nas costas e saia franzida. Tamanho único.',
-    ...vestido(['vestido-decote-costas-1'], { 'Preto': 1, 'Chocolate': 1, 'Marrom': 1, 'Vermelho': 1 }),
+    ...vestido(['vestido-decote-costas-1'], { 'Vermelho': 1, 'Preto': 1, 'Marrom': 1 }),
   },
 ];
 
@@ -91,8 +91,8 @@ const REGATAS = [
     description: 'Regata frente única com decote em V transpassado e amarração no pescoço com ponteiras metálicas.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-decote-v', 5, {
-      'Vermelho Pimenta|G': 2, 'Preto|P': 2, 'Lilás|M': 2, 'Azul claro|G': 1,
-      'Marrom Melaço|P': 1, 'Azul Marinho|G': 1, 'Coral|M': 1, 'Coral|G': 1,
+      'Preto|P': 1, 'Marrom Melaço|P': 1, 'Coral|M': 1, 'Azul Marinho|M': 1, 'Marfim|M': 1, 'Lilás|M': 1,
+      'Coral|G': 1, 'Vermelho Pimenta|G': 2, 'Azul Marinho|G': 1, 'Cinza Chumbo|G': 1,
     }),
   },
   {
@@ -100,9 +100,9 @@ const REGATAS = [
     description: 'Regata com alça única em volta do pescoço e costas livres. Caimento ajustado.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-halter', 2, {
-      'Marfim|P': 4, 'Marrom Melaço|M': 2, 'Lilás|M': 2, 'Azul claro|P': 2, 'Azul claro|M': 2,
-      'Rosa Candy|P': 2, 'Rosa Candy|M': 1, 'Verde Militar|P': 2, 'Verde Militar|G': 1,
-      'Preto|G': 1, 'Azul Ciano|M': 1, 'Cinza Chumbo|G': 1,
+      'Azul claro|P': 2, 'Marfim|P': 3, 'Rosa Candy|P': 2, 'Verde Militar|P': 1,
+      'Azul claro|M': 2, 'Lilás|M': 1, 'Azul Ciano|M': 1, 'Rosa Candy|M': 1, 'Amarelo|M': 1,
+      'Marfim|G': 1, 'Cinza Chumbo|G': 1, 'Azul claro|G': 1, 'Verde Militar|G': 1,
     }),
   },
   {
@@ -110,9 +110,7 @@ const REGATAS = [
     description: 'Regata de alças finas duplas que se cruzam nas costas, com franzido lateral.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-alcinha-dupla', 3, {
-      'Marrom Melaço|P': 1, 'Marrom Melaço|M': 2, 'Marrom Melaço|G': 1,
-      'Azul claro|P': 1, 'Azul claro|M': 2, 'Azul claro|G': 1,
-      'Preto|P': 1, 'Azul Marinho|P': 1, 'Amarelo manteiga|M': 1, 'Vermelho|M': 1, 'Vermelho|G': 1,
+      'Marrom Melaço|M': 1, 'Marrom Melaço|G': 1, 'Azul claro|M': 1,
     }),
   },
   {
@@ -120,9 +118,8 @@ const REGATAS = [
     description: 'Regata básica de gola alta e cava americana. Coringa para o treino e para o dia a dia.' + MEDIDAS,
     price: 65, pixPrice: 60,
     ...regata('regata-basica', 4, {
-      'Azul Marinho|M': 1, 'Azul Marinho|G': 2, 'Lilás|M': 2, 'Lilás|G': 1,
-      'Capuccino|M': 2, 'Capuccino|G': 2, 'Cinza Chumbo|M': 2,
-      'Rosa Candy|M': 2, 'Rosa Candy|G': 2, 'Azul claro|G': 1,
+      'Preto|P': 1, 'Capuccino|M': 1, 'Rosa Candy|M': 1, 'Azul Marinho|M': 1, 'Cinza Chumbo|M': 1,
+      'Azul Marinho|G': 2, 'Rosa Candy|G': 1, 'Capuccino|G': 2, 'Lilás|G': 1,
     }),
   },
   {
@@ -130,8 +127,8 @@ const REGATAS = [
     description: 'Regata de alças largas com decote quadrado. Ajustada ao corpo.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-alca-larga', 2, {
-      'Capuccino|M': 4, 'Capuccino|G': 2, 'Marrom Melaço|P': 1, 'Marrom Melaço|M': 4, 'Marrom Melaço|G': 2,
-      'Verde Militar|M': 2, 'Verde Militar|G': 2, 'Rosa Candy|M': 2, 'Preto|P': 1, 'Preto|G': 1,
+      'Preto|P': 1, 'Capuccino|M': 3, 'Verde Militar|M': 1, 'Marrom Melaço|M': 3, 'Rosa Candy|M': 2,
+      'Verde Militar|G': 1, 'Marrom Melaço|G': 1, 'Vermelho|G': 1, 'Capuccino|G': 2,
     }),
   },
   {
@@ -139,33 +136,12 @@ const REGATAS = [
     description: 'Regata de alças finas com decote quadrado. Ajustada ao corpo.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-decote-quadrado', [1, 4, 6, 5, 3, 7, 2], {
-      'Verde Militar|M': 4, 'Rosa Candy|M': 3, 'Rosa Candy|G': 2, 'Preto|P': 2, 'Preto|M': 2,
-      'Marrom Melaço|M': 2, 'Azul Marinho|P': 1, 'Azul Marinho|G': 1,
+      'Preto|P': 1, 'Verde Militar|M': 2, 'Rosa Candy|M': 3, 'Preto|M': 1, 'Marrom Melaço|M': 1, 'Rosa Candy|G': 1,
     }),
   },
 ];
 
 export const PRODUCTS = [
-  {
-    id: 'macaquinho',
-    name: 'Macaquinho',
-    category: 'macacoes',
-    description: 'Macaquinho OXY MOVE. Consulte cores e modelos disponíveis.',
-    fabric: '',
-    price: 190, pixPrice: 170,
-    sizes: SZ, colors: [],
-    isNew: false, sold: 0, addedAt: '2026-11-10', stock: null,
-  },
-  {
-    id: 'macacao',
-    name: 'Macacão',
-    category: 'macacoes',
-    description: 'Macacão OXY MOVE. Consulte cores e modelos disponíveis.',
-    fabric: '',
-    price: 210, pixPrice: 190,
-    sizes: SZ, colors: [],
-    isNew: false, sold: 0, addedAt: '2026-11-10', stock: null,
-  },
   {
     id: 'macacao-flare',
     name: 'Macacão Flare',
@@ -292,13 +268,6 @@ const BLACK = [
    "M"
   ],
   "colors": [
-   {
-    "name": "Preto",
-    "hex": "#1D1F24",
-    "images": [
-     "black-conjunto-malha-preto"
-    ]
-   },
    {
     "name": "Cinza",
     "hex": "#9A9EA3",
@@ -428,13 +397,6 @@ const BLACK = [
   ],
   "colors": [
    {
-    "name": "Azul",
-    "hex": "#3C5FA3",
-    "images": [
-     "black-macacao-sem-decote-azul"
-    ]
-   },
-   {
     "name": "Preto",
     "hex": "#1D1F24",
     "images": [
@@ -536,7 +498,8 @@ const BLACK = [
   "price": 160,
   "pixPrice": 140,
   "sizes": [
-   "P"
+   "P",
+   "M"
   ],
   "colors": [
    {
@@ -649,7 +612,7 @@ const BLACK = [
   "price": 70,
   "pixPrice": 55,
   "sizes": [
-   "A combinar"
+   "Único"
   ],
   "colors": [
    {
