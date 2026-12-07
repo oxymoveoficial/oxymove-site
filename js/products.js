@@ -381,36 +381,6 @@ const BLACK = [
   "stock": null
  },
  {
-  "id": "black-macacao-sem-decote",
-  "name": "Macacão sem Decote",
-  "category": "black",
-  "description": "Peça da Black OXY MOVE. Bolso nas duas laterais. Pagamento no PIX ou no cartão de crédito em 1x.",
-  "fabric": "",
-  "price": 210,
-  "pixPrice": 210,
-  "promo": {
-   "price": 131,
-   "pixPrice": 126
-  },
-  "sizes": [
-   "M"
-  ],
-  "colors": [
-   {
-    "name": "Preto",
-    "hex": "#1D1F24",
-    "images": [
-     "black-macacao-sem-decote-azul"
-    ]
-   }
-  ],
-  "black": true,
-  "isNew": false,
-  "sold": 0,
-  "addedAt": "2026-11-27",
-  "stock": null
- },
- {
   "id": "black-macacao-pilates",
   "name": "Macacão Pilates",
   "category": "black",
