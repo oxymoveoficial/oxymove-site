@@ -21,7 +21,7 @@
  *  stock       null = estoque não controlado; ou { 'Cor|Tam': qtd }
  */
 export const CATEGORIES = [
-  { id: 'black', name: 'Black', image: 'produtos/black-macacao-sem-decote-azul' },
+  { id: 'black', name: 'Black', image: 'produtos/black-macacao-pilates-nude' },
   { id: 'conjuntos', name: 'Conjuntos', image: 'produtos/conjunto-legging-cinza-1' },
   { id: 'vestidos', name: 'Vestidos', image: 'produtos/vestido-gola-1' },
   { id: 'macacoes', name: 'Macacões e macaquinhos', image: null },
