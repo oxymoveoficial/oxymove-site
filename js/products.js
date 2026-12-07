@@ -71,17 +71,17 @@ const VESTIDOS = [
   {
     ...VS, id: 'vestido-alca', name: 'Vestido de Alça',
     description: 'Vestido longo de alças largas, corpo ajustado e saia ampla com recorte em V na cintura. Tamanho único.',
-    ...vestido(['vestido-alca-1'], { 'Preto': 1 }),
+    ...vestido(['vestido-alca-1'], { 'Preto': 3, 'Vermelho': 2, 'Marrom': 2, 'Off': 1 }),
   },
   {
     ...VS, id: 'vestido-gola', name: 'Vestido de Gola',
     description: 'Vestido longo de gola alta com cava americana, corpo ajustado e saia franzida. Tamanho único.',
-    ...vestido(['vestido-gola-1'], { 'Chocolate': 2, 'Marrom': 2, 'Vermelho': 2, 'Preto': 1 }),
+    ...vestido(['vestido-gola-1'], { 'Marrom': 4, 'Chocolate': 3, 'Vermelho': 2, 'Preto': 2 }),
   },
   {
     ...VS, id: 'vestido-decote-costas', name: 'Vestido Decote nas Costas',
     description: 'Vestido longo de gola alta com abertura vazada nas costas e saia franzida. Tamanho único.',
-    ...vestido(['vestido-decote-costas-1'], { 'Vermelho': 1, 'Preto': 1, 'Marrom': 1 }),
+    ...vestido(['vestido-decote-costas-1'], { 'Preto': 3, 'Vermelho': 3, 'Off': 3, 'Chocolate': 2, 'Rosa bebê': 2, 'Marrom': 1 }),
   },
 ];
 
