@@ -87,7 +87,7 @@ const VESTIDOS = [
   {
     ...VS, id: 'vestido-regata', name: 'Vestido Regata',
     description: 'Vestido longo de alças largas tipo regata, corpo ajustado e saia franzida com recorte em V na cintura. Tamanho único.',
-    price: 165, pixPrice: 140, addedAt: '2026-12-11',
+    addedAt: '2026-12-11',
     colors: [
       { name: 'Rosa', hex: VCOR['Rosa'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
       { name: 'Preto', hex: VCOR['Preto'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
