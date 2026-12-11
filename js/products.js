@@ -95,7 +95,7 @@ const VESTIDOS = [
       { name: 'Marrom', hex: VCOR['Marrom'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
       { name: 'Chumbo', hex: VCOR['Chumbo'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
       { name: 'Azul', hex: VCOR['Azul'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
-      { name: 'Terra cota', hex: VCOR['Terra cota'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
+      { name: 'Terra cota', hex: VCOR['Terra cota'], images: ['vestido-vermelho-1', 'vestido-vermelho-2', 'vestido-vermelho-3'] },
     ],
     stock: null,
   },
