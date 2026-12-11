@@ -60,7 +60,8 @@ const MEDIDAS = ' Tamanhos: P (32-36), M (36-40) e G (42-46).';
  * stock: quantidade de cada cor. Para dar baixa numa venda, diminua o número.
  */
 const VCOR = { 'Preto': '#1D1F24', 'Vermelho': '#B3202B', 'Marrom': '#5A3328', 'Azul marinho': '#1F2A4D',
-  'Off': '#F2EEE4', 'Rosa bebê': '#EFC7CC', 'Chocolate': '#3D2219' };
+  'Off': '#F2EEE4', 'Rosa bebê': '#EFC7CC', 'Chocolate': '#3D2219',
+  'Azul': '#5B93A8', 'Rosa': '#E8A5B8', 'Chumbo': '#4A4D52', 'Terra cota': '#C0603F' };
 function vestido(fotos, qtd) {
   const stock = {};
   Object.entries(qtd).forEach(([c, n]) => { stock[`${c}|Único`] = n; });
@@ -82,6 +83,21 @@ const VESTIDOS = [
     ...VS, id: 'vestido-decote-costas', name: 'Vestido Decote nas Costas',
     description: 'Vestido longo de gola alta com abertura vazada nas costas e saia franzida. Tamanho único.',
     ...vestido(['vestido-decote-costas-1'], { 'Preto': 3, 'Vermelho': 3, 'Off': 3, 'Chocolate': 2, 'Rosa bebê': 2, 'Marrom': 1 }),
+  },
+  {
+    ...VS, id: 'vestido-regata', name: 'Vestido Regata',
+    description: 'Vestido longo de alças largas tipo regata, corpo ajustado e saia franzida com recorte em V na cintura. Tamanho único.',
+    price: 165, pixPrice: 140, addedAt: '2026-12-11',
+    colors: [
+      { name: 'Rosa', hex: VCOR['Rosa'], images: ['vestido-vermelho-1', 'vestido-azul-1'] },
+      { name: 'Preto', hex: VCOR['Preto'], images: ['vestido-vermelho-1', 'vestido-azul-1'] },
+      { name: 'Vermelho', hex: VCOR['Vermelho'], images: ['vestido-vermelho-1', 'vestido-vermelho-2', 'vestido-vermelho-3'] },
+      { name: 'Marrom', hex: VCOR['Marrom'], images: ['vestido-vermelho-1', 'vestido-azul-1'] },
+      { name: 'Chumbo', hex: VCOR['Chumbo'], images: ['vestido-vermelho-1', 'vestido-azul-1'] },
+      { name: 'Azul', hex: VCOR['Azul'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
+      { name: 'Terra cota', hex: VCOR['Terra cota'], images: ['vestido-vermelho-1', 'vestido-azul-1'] },
+    ],
+    stock: null,
   },
 ];
 
