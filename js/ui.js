@@ -53,7 +53,8 @@ export function priceBlock(p) {
 
 export function tags(p) {
   const t = [];
-  if (p.isNew) t.push('<span class="tag tag--new">Lançamento</span>');
+  if (p.onOrder) t.push('<span class="tag tag--order">Sob encomenda</span>');
+  else if (p.isNew) t.push('<span class="tag tag--new">Lançamento</span>');
   if (p.black) {
     const off = p.promo ? Math.round((1 - p.promo.pixPrice / p.pixPrice) * 100) : 0;
     t.push(`<span class="tag tag--black">Black${off ? ` -${off}%` : ''}</span>`);

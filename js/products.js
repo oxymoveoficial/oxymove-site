@@ -27,6 +27,7 @@ export const CATEGORIES = [
   { id: 'macacoes', name: 'Macacões e macaquinhos', image: null },
   { id: 'flare', name: 'Flare', image: 'produtos/macacao-flare-nude-1' },
   { id: 'blusas', name: 'Blusas e regatas', image: 'produtos/regata-decote-quadrado-1' },
+  { id: 'bodies', name: 'Bodies', image: 'produtos/body-vinho-1' },
   { id: 'casacos', name: 'Casacos', image: null },
 ];
 
@@ -130,11 +131,10 @@ const REGATAS = [
   },
   {
     ...RG, id: 'regata-alcinha-dupla', name: 'Regata Alcinha Dupla',
-    description: 'Regata de alças finas duplas que se cruzam nas costas, com franzido lateral.' + MEDIDAS,
+    description: 'Regata de alças finas duplas que se cruzam nas costas, com franzido lateral. Peça sob encomenda: chame no WhatsApp para combinar cor, tamanho e prazo.' + MEDIDAS,
     price: 55, pixPrice: 50,
-    ...regata('regata-alcinha-dupla', 3, {
-      'Marrom Melaço|M': 1, 'Marrom Melaço|G': 1, 'Azul claro|M': 1,
-    }),
+    ...regata('regata-alcinha-dupla', 3, { 'Marrom Melaço|M': 0, 'Azul claro|M': 0 }),
+    stock: null, onOrder: true,
   },
   {
     ...RG, id: 'regata-basica', name: 'Regata Básica',
@@ -164,6 +164,39 @@ const REGATAS = [
   },
 ];
 
+/* ---------- BODIES e BLUSA PILATES (13/12/2026) ---------- */
+const UN = (qtd) => { const st = {}; Object.entries(qtd).forEach(([c, n]) => { st[`${c}|Único`] = n; }); return st; };
+const NOVAS = [
+  {
+    id: 'body', name: 'Body', category: 'bodies', fabric: '', sizes: ['Único'],
+    description: 'Body de alças largas com decote reto e abertura vazada nas costas. Toque macio e caimento ajustado. Tamanho único.',
+    price: 65, pixPrice: 60, isNew: true, sold: 0, addedAt: '2026-12-13',
+    colors: [
+      { name: 'Vinho', hex: '#7A1F2E', images: ['body-vinho-1', 'body-vinho-2'] },
+      { name: 'Preto', hex: '#1D1F24', images: ['body-preto-1'] },
+      { name: 'Marrom', hex: '#5A3328', images: ['body-marrom-1', 'body-marrom-2'] },
+    ],
+    stock: UN({ 'Vinho': 1, 'Preto': 1, 'Marrom': 1 }),
+  },
+  {
+    id: 'body-corselet', name: 'Body Corselet', category: 'bodies', fabric: '', sizes: ['Único'],
+    description: 'Body tomara que caia com recortes de corselet que modelam a cintura e detalhe de coração na frente. Tamanho único.',
+    price: 65, pixPrice: 60, isNew: true, sold: 0, addedAt: '2026-12-13',
+    colors: [{ name: 'Marrom', hex: '#6B4229', images: ['body-corselet-1', 'body-corselet-2', 'body-corselet-3'] }],
+    stock: UN({ 'Marrom': 1 }),
+  },
+  {
+    id: 'blusa-pilates', name: 'Blusa Pilates', category: 'blusas', fabric: '', sizes: ['Único'],
+    description: 'Blusa de manga longa com amarração na frente. Ideal para o pilates e para o dia a dia. Tamanho único.',
+    price: 110, pixPrice: 99.9, isNew: true, sold: 0, addedAt: '2026-12-13',
+    colors: [
+      { name: 'Preta', hex: '#1D1F24', images: ['black-blusa-pilates-preta'] },
+      { name: 'Branca', hex: '#F4F4F2', images: ['black-blusa-pilates-branca'] },
+    ],
+    stock: UN({ 'Preta': 1, 'Branca': 1 }),
+  },
+];
+
 export const PRODUCTS = [
   {
     id: 'macacao-flare',
@@ -180,6 +213,7 @@ export const PRODUCTS = [
   },
   ...VESTIDOS,
   ...REGATAS,
+  ...NOVAS,
 ];
 
 
@@ -587,39 +621,6 @@ const BLACK = [
     "hex": "#1D1F24",
     "images": [
      "black-calca-moletom-preta"
-    ]
-   }
-  ],
-  "black": true,
-  "isNew": false,
-  "sold": 0,
-  "addedAt": "2026-11-27",
-  "stock": null
- },
- {
-  "id": "black-blusa-pilates",
-  "name": "Blusa Pilates",
-  "category": "black",
-  "description": "Peça da Black OXY MOVE. Amarração na frente. Pagamento no PIX ou no cartão de crédito em 1x.",
-  "fabric": "",
-  "price": 70,
-  "pixPrice": 55,
-  "sizes": [
-   "Único"
-  ],
-  "colors": [
-   {
-    "name": "Preta",
-    "hex": "#1D1F24",
-    "images": [
-     "black-blusa-pilates-preta"
-    ]
-   },
-   {
-    "name": "Branca",
-    "hex": "#F4F4F2",
-    "images": [
-     "black-blusa-pilates-branca"
     ]
    }
   ],
