@@ -31,7 +31,7 @@ export function home() {
   return {
     title: 'OXY MOVE | Moda fitness feminina',
     description: 'Moda fitness feminina OXY MOVE: conjuntos, vestidos, macacões e mais. Escolha no site e finalize pelo WhatsApp. PIX com desconto e cartão em até 3x.',
-    html: `
+    html: `${storiesSection()}
 <section class="hero" aria-label="Campanha OXY MOVE">
   <div class="hero__content fade-in">
     <h1>Força e elegância em cada movimento</h1>
@@ -108,6 +108,7 @@ ${reviewsSection()}
       $$('[data-rail]', root).forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.9 * Number(b.dataset.rail), behavior: 'smooth' })));
       rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') rail.scrollBy({ left: 300 }); if (e.key === 'ArrowLeft') rail.scrollBy({ left: -300 }); });
       mountReviews(root);
+      mountStories(root);
       const f = $('#news-form', root);
       f.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -116,6 +117,52 @@ ${reviewsSection()}
       });
     },
   };
+}
+
+/* ---------- stories (vídeos curtos das peças) ----------
+ * Para adicionar um story: coloque o vídeo e a capa em img/stories/<nome>.mp4 / .jpg
+ * e informe video: '<nome>' no produto (products.js).
+ */
+const STORIES = () => PRODUCTS.filter((p) => p.video && !p.black);
+function storiesSection() {
+  const list = STORIES();
+  if (!list.length) return '';
+  return `<section class="section stories-sec" aria-labelledby="t-stories"><div class="wrap">
+  <h2 id="t-stories" class="sr-only">Stories</h2>
+  <div class="stories">${list.map((p) => `<button class="story-bubble" data-story="${esc(p.id)}" aria-label="Ver story: ${esc(p.name)}"><span class="story-bubble__ring"><img src="img/stories/${esc(p.video)}.jpg" alt="" width="88" height="88" loading="lazy"></span><span class="story-bubble__name">${esc(p.name)}</span></button>`).join('')}</div>
+</div></section>
+<dialog class="story-dlg" id="story-dlg" aria-label="Story">
+  <div class="story-player">
+    <div class="story-player__bar"><i></i></div>
+    <div class="story-player__top"><span class="story-player__brand">${markImg('story-player__logo')}<b id="story-title"></b></span>
+      <span><button class="story-player__btn" id="story-sound" aria-label="Ativar som">🔇</button><button class="story-player__btn" id="story-close" aria-label="Fechar">✕</button></span></div>
+    <video id="story-video" playsinline muted preload="none"></video>
+    <a class="btn btn--light story-player__cta" id="story-cta" href="#">VER PEÇA</a>
+  </div>
+</dialog>`;
+}
+function mountStories(root) {
+  const dlg = $('#story-dlg', root); if (!dlg) return;
+  const v = $('#story-video', dlg), bar = $('.story-player__bar i', dlg), snd = $('#story-sound', dlg);
+  const list = STORIES(); let i = 0;
+  const show = (k) => {
+    i = k; const p = list[i];
+    v.poster = `img/stories/${p.video}.jpg`; v.src = `img/stories/${p.video}.mp4`;
+    $('#story-title', dlg).textContent = p.name;
+    $('#story-cta', dlg).href = `#p-${p.id}`;
+    v.play().catch(() => {});
+  };
+  const close = () => { v.pause(); v.removeAttribute('src'); v.load(); if (dlg.open) dlg.close(); };
+  $$('[data-story]', root).forEach((b) => b.addEventListener('click', () => { dlg.showModal(); show(list.findIndex((p) => p.id === b.dataset.story)); }));
+  v.addEventListener('timeupdate', () => { bar.style.width = `${(v.currentTime / (v.duration || 1)) * 100}%`; });
+  v.addEventListener('ended', () => (i < list.length - 1 ? show(i + 1) : close()));
+  v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
+  snd.addEventListener('click', () => { v.muted = !v.muted; snd.textContent = v.muted ? '🔇' : '🔊'; snd.setAttribute('aria-label', v.muted ? 'Ativar som' : 'Desativar som'); });
+  $('#story-close', dlg).addEventListener('click', close);
+  $('#story-cta', dlg).addEventListener('click', close);
+  dlg.addEventListener('cancel', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  return close;
 }
 
 /* ---------- avaliações (reutilizada) ---------- */

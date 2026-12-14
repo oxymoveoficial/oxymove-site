@@ -43,6 +43,7 @@ const COR = {
   'Azul claro': '#A9CBEA', 'Azul Marinho': '#1F2A4D', 'Azul Ciano': '#3FB6D3', 'Marrom Melaço': '#5A3328',
   'Capuccino': '#A88068', 'Coral': '#F07467', 'Marfim': '#F1EAD3', 'Rosa Candy': '#F4B6C8',
   'Verde Militar': '#5B6B4A', 'Cinza Chumbo': '#4A4D52', 'Amarelo manteiga': '#F3E7A6', 'Amarelo': '#F2C94C',
+  'Nude': '#D9B79A',
 };
 /** Monta cores e estoque a partir da lista { 'Cor|Tam': qtd } */
 function regata(base, nFotos, qtd) {
@@ -61,7 +62,8 @@ const MEDIDAS = ' Tamanhos: P (32-36), M (36-40) e G (42-46).';
  */
 const VCOR = { 'Preto': '#1D1F24', 'Vermelho': '#B3202B', 'Marrom': '#5A3328', 'Azul marinho': '#1F2A4D',
   'Off': '#F2EEE4', 'Rosa bebê': '#EFC7CC', 'Chocolate': '#3D2219',
-  'Azul': '#5B93A8', 'Rosa': '#E8A5B8', 'Chumbo': '#4A4D52', 'Terra cota': '#C0603F' };
+  'Azul': '#5B93A8', 'Rosa': '#E8A5B8', 'Chumbo': '#4A4D52', 'Terra cota': '#C0603F',
+  'Capuccino': '#A88068', 'Lilás': '#B9A6D6', 'Coral': '#F07467' };
 function vestido(fotos, qtd) {
   const stock = {};
   Object.entries(qtd).forEach(([c, n]) => { stock[`${c}|Único`] = n; });
@@ -72,32 +74,37 @@ const VESTIDOS = [
   {
     ...VS, id: 'vestido-alca', name: 'Vestido de Alça',
     description: 'Vestido longo de alças largas, corpo ajustado e saia ampla com recorte em V na cintura. Tamanho único.',
-    ...vestido(['vestido-alca-1'], { 'Preto': 3, 'Vermelho': 2, 'Marrom': 2, 'Off': 1 }),
+    ...vestido(['vestido-alca-1', 'vestido-alca-2'], { 'Vermelho': 2, 'Marrom': 2, 'Preto': 1, 'Off': 1 }),
+    video: 'story-vestido-alca',
   },
   {
     ...VS, id: 'vestido-gola', name: 'Vestido de Gola',
     description: 'Vestido longo de gola alta com cava americana, corpo ajustado e saia franzida. Tamanho único.',
-    ...vestido(['vestido-gola-1'], { 'Marrom': 4, 'Chocolate': 3, 'Vermelho': 2, 'Preto': 2 }),
+    ...vestido(['vestido-gola-1'], { 'Marrom': 3, 'Capuccino': 3, 'Vermelho': 2, 'Preto': 1, 'Off': 1 }),
   },
   {
     ...VS, id: 'vestido-decote-costas', name: 'Vestido Decote nas Costas',
     description: 'Vestido longo de gola alta com abertura vazada nas costas e saia franzida. Tamanho único.',
-    ...vestido(['vestido-decote-costas-1'], { 'Preto': 3, 'Vermelho': 3, 'Off': 3, 'Chocolate': 2, 'Rosa bebê': 2, 'Marrom': 1 }),
+    ...vestido(['vestido-decote-costas-1'], { 'Preto': 2, 'Vermelho': 2, 'Off': 1, 'Rosa bebê': 1, 'Capuccino': 1 }),
   },
   {
     ...VS, id: 'vestido-regata', name: 'Vestido Regata',
     description: 'Vestido longo de alças largas tipo regata, corpo ajustado e saia franzida com recorte em V na cintura. Tamanho único.',
     addedAt: '2026-12-11',
     colors: [
-      { name: 'Rosa', hex: VCOR['Rosa'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
-      { name: 'Preto', hex: VCOR['Preto'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
-      { name: 'Vermelho', hex: VCOR['Vermelho'], images: ['vestido-vermelho-1', 'vestido-vermelho-2', 'vestido-vermelho-3'] },
-      { name: 'Marrom', hex: VCOR['Marrom'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
-      { name: 'Chumbo', hex: VCOR['Chumbo'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
       { name: 'Azul', hex: VCOR['Azul'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
-      { name: 'Terra cota', hex: VCOR['Terra cota'], images: ['vestido-vermelho-1', 'vestido-vermelho-2', 'vestido-vermelho-3'] },
+      { name: 'Coral', hex: VCOR['Coral'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
+      { name: 'Vermelho', hex: VCOR['Vermelho'], images: ['vestido-vermelho-1', 'vestido-vermelho-2', 'vestido-vermelho-3'] },
+      { name: 'Lilás', hex: VCOR['Lilás'], images: ['vestido-lilas-1', 'vestido-lilas-2'] },
+      { name: 'Chumbo', hex: VCOR['Chumbo'], images: ['vestido-azul-1', 'vestido-azul-2', 'vestido-azul-3'] },
     ],
-    stock: null,
+    stock: { 'Azul|Único': 1, 'Coral|Único': 2, 'Vermelho|Único': 1, 'Lilás|Único': 1, 'Chumbo|Único': 1 },
+  },
+  {
+    ...VS, id: 'vestido-sem-alca', name: 'Vestido Sem Alça',
+    description: 'Vestido longo tomara que caia, corpo ajustado e saia franzida. Tamanho único.',
+    addedAt: '2026-12-13',
+    ...vestido(['vestido-sem-alca-1', 'vestido-sem-alca-2', 'vestido-sem-alca-3'], { 'Azul marinho': 2, 'Vermelho': 1 }),
   },
 ];
 
@@ -107,7 +114,7 @@ const REGATAS = [
     description: 'Regata frente única com decote em V transpassado e amarração no pescoço com ponteiras metálicas.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-decote-v', 5, {
-      'Preto|P': 1, 'Marrom Melaço|P': 1, 'Coral|M': 1, 'Azul Marinho|M': 1, 'Marfim|M': 1, 'Lilás|M': 1,
+      'Preto|P': 1, 'Marrom Melaço|P': 1, 'Coral|M': 1, 'Azul Marinho|M': 1,
       'Coral|G': 1, 'Vermelho Pimenta|G': 2, 'Azul Marinho|G': 1, 'Cinza Chumbo|G': 1,
     }),
   },
@@ -116,9 +123,9 @@ const REGATAS = [
     description: 'Regata com alça única em volta do pescoço e costas livres. Caimento ajustado.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-halter', 2, {
-      'Azul claro|P': 2, 'Marfim|P': 3, 'Rosa Candy|P': 2, 'Verde Militar|P': 1,
+      'Azul claro|P': 2, 'Marfim|P': 2, 'Rosa Candy|P': 1, 'Verde Militar|P': 1,
       'Azul claro|M': 2, 'Lilás|M': 1, 'Azul Ciano|M': 1, 'Rosa Candy|M': 1, 'Amarelo|M': 1,
-      'Marfim|G': 1, 'Cinza Chumbo|G': 1, 'Azul claro|G': 1, 'Verde Militar|G': 1,
+      'Marfim|G': 1, 'Azul Marinho|G': 1,
     }),
   },
   {
@@ -134,8 +141,8 @@ const REGATAS = [
     description: 'Regata básica de gola alta e cava americana. Coringa para o treino e para o dia a dia.' + MEDIDAS,
     price: 65, pixPrice: 60,
     ...regata('regata-basica', 4, {
-      'Preto|P': 1, 'Capuccino|M': 1, 'Rosa Candy|M': 1, 'Azul Marinho|M': 1, 'Cinza Chumbo|M': 1,
-      'Azul Marinho|G': 2, 'Rosa Candy|G': 1, 'Capuccino|G': 2, 'Lilás|G': 1,
+      'Rosa Candy|M': 2, 'Preto|M': 1, 'Cinza Chumbo|M': 2, 'Lilás|M': 2,
+      'Azul Marinho|G': 2, 'Nude|G': 2,
     }),
   },
   {
@@ -143,8 +150,8 @@ const REGATAS = [
     description: 'Regata de alças largas com decote quadrado. Ajustada ao corpo.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-alca-larga', 2, {
-      'Preto|P': 1, 'Capuccino|M': 3, 'Verde Militar|M': 1, 'Marrom Melaço|M': 3, 'Rosa Candy|M': 2,
-      'Verde Militar|G': 1, 'Marrom Melaço|G': 1, 'Vermelho|G': 1, 'Capuccino|G': 2,
+      'Nude|M': 3, 'Marrom Melaço|M': 3, 'Rosa Candy|M': 2, 'Verde Militar|M': 1,
+      'Nude|G': 2, 'Marrom Melaço|G': 1,
     }),
   },
   {
@@ -152,7 +159,7 @@ const REGATAS = [
     description: 'Regata de alças finas com decote quadrado. Ajustada ao corpo.' + MEDIDAS,
     price: 55, pixPrice: 50,
     ...regata('regata-decote-quadrado', [1, 4, 6, 5, 3, 7, 2], {
-      'Preto|P': 1, 'Verde Militar|M': 2, 'Rosa Candy|M': 3, 'Preto|M': 1, 'Marrom Melaço|M': 1, 'Rosa Candy|G': 1,
+      'Preto|P': 1, 'Verde Militar|M': 2, 'Rosa Candy|M': 3, 'Preto|M': 1, 'Rosa Candy|G': 1,
     }),
   },
 ];
