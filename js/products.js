@@ -188,7 +188,7 @@ const NOVAS = [
   {
     id: 'blusa-pilates', name: 'Blusa Pilates', category: 'blusas', fabric: '', sizes: ['Único'],
     description: 'Blusa de manga longa com amarração na frente. Ideal para o pilates e para o dia a dia. Tamanho único.',
-    price: 110, pixPrice: 99.9, isNew: true, sold: 0, addedAt: '2026-12-13',
+    price: 110, pixPrice: 99.9, isNew: true, sold: 0, addedAt: '2026-11-28', // data antes das regatas: fica por último em Blusas e regatas
     colors: [
       { name: 'Preta', hex: '#1D1F24', images: ['black-blusa-pilates-preta'] },
       { name: 'Branca', hex: '#F4F4F2', images: ['black-blusa-pilates-branca'] },
